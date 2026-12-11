@@ -10,8 +10,8 @@ public record EstimateLine(LineKind Kind, int Index, string Name, string Quantit
 
 public class CalculationService
 {
-    // Стоимость одного нормо-часа в долларах США
-    public const decimal NormHourRate = 40m;
+    // Стоимость одного нормо-часа в бунах
+    public const decimal NormHourRate = 60m;
 
     // Сколько нормо-часов работы приходится на один рабочий день
     public const double WorkHoursPerDay = 8;

@@ -66,7 +66,7 @@ public partial class EstimateView : UserControl
         ShowOrder();
     }
 
-    private static string Money(decimal value) => value.ToString("N2") + " $";
+    private static string Money(decimal value) => Currency.Format(value);
 
     private static string KindText(LineKind kind) => kind switch
     {

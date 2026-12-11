@@ -29,7 +29,7 @@
                         <TextBox x:Name="PartNameBox" Width="230" Height="30"/>
                     </StackPanel>
                     <StackPanel Margin="0,0,8,6">
-                        <TextBlock Text="Цена $"/>
+                        <TextBlock Text="Цена BYN"/>
                         <TextBox x:Name="PartPriceBox" Width="90" Height="30"/>
                     </StackPanel>
                     <StackPanel Margin="0,0,8,6">
@@ -49,9 +49,9 @@
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="№" Binding="{Binding Id}" Width="50"/>
                         <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/>
-                        <DataGridTextColumn Header="Цена, $" Binding="{Binding Price, StringFormat=N2}" Width="90"/>
+                        <DataGridTextColumn Header="Цена, BYN" Binding="{Binding Price, StringFormat=N2}" Width="90"/>
                         <DataGridTextColumn Header="Наценка, %" Binding="{Binding Markup, StringFormat=N0}" Width="100"/>
-                        <DataGridTextColumn Header="С наценкой, $" Binding="{Binding Final, StringFormat=N2}" Width="130"/>
+                        <DataGridTextColumn Header="С наценкой, BYN" Binding="{Binding Final, StringFormat=N2}" Width="130"/>
                     </DataGrid.Columns>
                 </DataGrid>
             </Grid>

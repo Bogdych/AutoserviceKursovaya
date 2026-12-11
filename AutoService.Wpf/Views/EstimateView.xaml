@@ -33,14 +33,14 @@
                         <DataGridTextColumn Header="Тип" Binding="{Binding KindText}" Width="100"/>
                         <DataGridTextColumn Header="Наименование" Binding="{Binding Name}" Width="*"/>
                         <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity}" Width="90"/>
-                        <DataGridTextColumn Header="Цена, $" Binding="{Binding UnitPrice, StringFormat=N2}" Width="100">
+                        <DataGridTextColumn Header="Цена, BYN" Binding="{Binding UnitPrice, StringFormat=N2}" Width="100">
                             <DataGridTextColumn.ElementStyle>
                                 <Style TargetType="TextBlock">
                                     <Setter Property="TextAlignment" Value="Right"/>
                                 </Style>
                             </DataGridTextColumn.ElementStyle>
                         </DataGridTextColumn>
-                        <DataGridTextColumn Header="Сумма, $" Binding="{Binding Sum, StringFormat=N2}" Width="110">
+                        <DataGridTextColumn Header="Сумма, BYN" Binding="{Binding Sum, StringFormat=N2}" Width="110">
                             <DataGridTextColumn.ElementStyle>
                                 <Style TargetType="TextBlock">
                                     <Setter Property="TextAlignment" Value="Right"/>
@@ -85,7 +85,7 @@
                         <StackPanel>
                             <TextBox x:Name="ServiceNameBox" Height="30"/>
                             <WrapPanel Margin="0,6,0,0">
-                                <TextBlock Text="Стоимость, $:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                <TextBlock Text="Стоимость, BYN:" VerticalAlignment="Center" Margin="0,0,6,0"/>
                                 <TextBox x:Name="ServicePriceBox" Width="80" Height="30" Margin="0,0,10,0"/>
                                 <Button Content="Добавить" Padding="14,5" Click="AddService_Click"/>
                             </WrapPanel>
