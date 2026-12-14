@@ -14,22 +14,43 @@ public partial class ClientsView : UserControl
     public ClientsView()
     {
         InitializeComponent();
+        BrandBox.ItemsSource = CarCatalog.GetBrands();
         RefreshData();
+    }
+
+    private string SelectedBrand => BrandBox.SelectedItem as string ?? "";
+    private string SelectedModel => ModelBox.SelectedItem as string ?? "";
+
+    // Список моделей зависит от выбранной марки
+    private void BrandBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (BrandBox.SelectedItem is string brand)
+        {
+            ModelBox.ItemsSource = CarCatalog.GetModels(brand);
+            ModelBox.SelectedIndex = -1;     // прежняя модель от другой марки не должна остаться
+            ModelBox.IsEnabled = true;
+        }
+        else
+        {
+            ModelBox.ItemsSource = null;
+            ModelBox.IsEnabled = false;
+        }
     }
 
     public void RefreshData()
     {
+        
         ClientsGrid.ItemsSource = _app.Clients.GetAll()
             .Select(c => new ClientRow(
                 c.Id, c.FullName, c.Phone,
                 string.Join(", ", _app.Clients.GetCars(c.Id))))
             .ToList();
     }
+    
 
     private void ClearCarFields()
     {
-        BrandBox.Clear();
-        ModelBox.Clear();
+        BrandBox.SelectedIndex = -1;   // это же снова отключит список моделей
         PlateBox.Clear();
     }
 
@@ -37,7 +58,7 @@ public partial class ClientsView : UserControl
     {
         try
         {
-            _app.Clients.AddWithCar(NameBox.Text, PhoneBox.Text, BrandBox.Text, ModelBox.Text, PlateBox.Text);
+            _app.Clients.AddWithCar(NameBox.Text, PhoneBox.Text, SelectedBrand, SelectedModel, PlateBox.Text);
             NameBox.Clear();
             PhoneBox.Clear();
             ClearCarFields();
@@ -59,7 +80,7 @@ public partial class ClientsView : UserControl
 
         try
         {
-            _app.Clients.AddCar(row.Id, BrandBox.Text, ModelBox.Text, PlateBox.Text);
+            _app.Clients.AddCar(row.Id, SelectedBrand, SelectedModel, PlateBox.Text);
             ClearCarFields();
             RefreshData();
         }

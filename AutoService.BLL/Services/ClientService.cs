@@ -23,7 +23,7 @@ public class ClientService
     public Client AddWithCar(string fullName, string phone, string brand, string model, string plate)
     {
         CheckClient(fullName, phone);
-        CheckCar(brand, plate);   // сначала проверяем всё, чтобы не осталось клиента без авто
+        CheckCar(brand, model, plate);   // сначала проверяем всё, чтобы не осталось клиента без авто
 
         var client = new Client { FullName = fullName.Trim(), Phone = phone.Trim() };
         _clients.Add(client);
@@ -37,7 +37,7 @@ public class ClientService
         if (_clients.GetById(clientId) == null)
             throw new ArgumentException("Клиент не найден.");
 
-        CheckCar(brand, plate);
+        CheckCar(brand, model, plate);
         return CreateCar(clientId, brand, model, plate);
     }
 
@@ -49,10 +49,12 @@ public class ClientService
             throw new ArgumentException("Введите телефон клиента.");
     }
 
-    private void CheckCar(string brand, string plate)
+    private void CheckCar(string brand, string model, string plate)
     {
         if (string.IsNullOrWhiteSpace(brand))
-            throw new ArgumentException("Укажите марку автомобиля.");
+            throw new ArgumentException("Выберите марку автомобиля.");
+        if (string.IsNullOrWhiteSpace(model))
+            throw new ArgumentException("Выберите модель автомобиля.");
         if (string.IsNullOrWhiteSpace(plate))
             throw new ArgumentException("Укажите госномер автомобиля.");
 
