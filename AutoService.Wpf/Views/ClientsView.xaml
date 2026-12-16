@@ -16,14 +16,19 @@
           <TextBlock Text="Телефон" />
           <TextBox x:Name="PhoneBox" Width="170" Height="30" />
         </StackPanel>
-       <StackPanel Margin="0,0,10,8">
-            <TextBlock Text="Марка"/>
-            <ComboBox x:Name="BrandBox" Width="150" Height="30"
-                        SelectionChanged="BrandBox_SelectionChanged"/>
+        <StackPanel Margin="0,0,10,8">
+          <TextBlock Text="Марка" />
+          <ComboBox x:Name="BrandBox"
+                    Width="150"
+                    Height="30"
+                    SelectionChanged="BrandBox_SelectionChanged" />
         </StackPanel>
         <StackPanel Margin="0,0,10,8">
-            <TextBlock Text="Модель"/>
-            <ComboBox x:Name="ModelBox" Width="150" Height="30" IsEnabled="False"/>
+          <TextBlock Text="Модель" />
+          <ComboBox x:Name="ModelBox"
+                    Width="150"
+                    Height="30"
+                    IsEnabled="False" />
         </StackPanel>
         <StackPanel Margin="0,0,10,8">
           <TextBlock Text="Госномер" />
@@ -50,6 +55,9 @@
               SelectionMode="Single"
               Grid.Row="1">
       <DataGrid.Columns>
+        <DataGridTextColumn Width="150"
+                            Binding="{Binding Registered}"
+                            Header="Зарегистрирован" />
         <DataGridTextColumn Width="60" Binding="{Binding Id}" Header="№" />
         <DataGridTextColumn Width="*"
                             Binding="{Binding FullName}"

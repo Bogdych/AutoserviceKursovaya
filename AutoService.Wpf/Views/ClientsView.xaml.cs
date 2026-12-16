@@ -5,7 +5,7 @@ using AutoService.BLL;
 namespace AutoService.Wpf.Views;
 
 // Одна строка таблицы клиентов
-public record ClientRow(int Id, string FullName, string Phone, string Cars);
+public record ClientRow(int Id, string FullName, string Phone, string Registered, string Cars);
 
 public partial class ClientsView : UserControl
 {
@@ -37,12 +37,12 @@ public partial class ClientsView : UserControl
         }
     }
 
-    public void RefreshData()
+     public void RefreshData()
     {
-        
         ClientsGrid.ItemsSource = _app.Clients.GetAll()
             .Select(c => new ClientRow(
                 c.Id, c.FullName, c.Phone,
+                c.RegisteredAt == default ? "—" : c.RegisteredAt.ToString("dd.MM.yyyy HH:mm"),
                 string.Join(", ", _app.Clients.GetCars(c.Id))))
             .ToList();
     }

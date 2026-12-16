@@ -25,7 +25,16 @@ public class ClientService
         CheckClient(fullName, phone);
         CheckCar(brand, model, plate);   // сначала проверяем всё, чтобы не осталось клиента без авто
 
-        var client = new Client { FullName = fullName.Trim(), Phone = phone.Trim() };
+        // время регистрации берём без долей секунды, чтобы в файле было читаемо
+        DateTime now = DateTime.Now;
+        DateTime registered = now.AddTicks(-(now.Ticks % TimeSpan.TicksPerSecond));
+
+        var client = new Client
+        {
+            FullName = fullName.Trim(),
+            Phone = phone.Trim(),
+            RegisteredAt = registered
+        };  
         _clients.Add(client);
         CreateCar(client.Id, brand, model, plate);
         return client;
